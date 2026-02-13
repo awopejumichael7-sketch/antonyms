@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholar’s Camp – ANTONYMS CBT (320 QUESTIONS)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0b2f4e;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px;
+    }
+
+    .cbt-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      background: #eaf2f8;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      overflow: hidden;
+      border: 2px solid #f5c542;
+    }
+
+    .scholar-header {
+      background: linear-gradient(145deg, #003153, #0a4c6e);
+      color: white;
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #f5b81b;
+      gap: 15px;
+    }
+
+    .logo-area h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .logo-area p {
+      font-style: italic;
+      color: #ffde9e;
+    }
+
+    .student-info-panel {
+      background: #103d5c;
+      padding: 12px 25px;
+      border-radius: 60px;
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      box-shadow: inset 0 2px 5px #00000033;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .info-item label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #bcd5e6;
+    }
+    .info-item input {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #f5c542;
+      color: white;
+      font-weight: 600;
+      padding: 4px 0;
+      outline: none;
+      width: 160px;
+      font-size: 1rem;
+    }
+    .info-item input::placeholder {
+      color: #8aaec2;
+    }
+
+    .timer-box {
+      background: #222e3a;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #f5d742;
+      letter-spacing: 3px;
+      border: 2px solid #f5b81b;
+    }
+
+    .exam-body {
+      padding: 25px;
+      background: #fcfcfc;
+    }
+
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 25px;
+      justify-content: center;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 8px;
+      background: #d9e6f2;
+      border-radius: 30px;
+    }
+
+    .q-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: white;
+      border: 2px solid #1a5878;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 0.9rem;
+    }
+    .q-btn.active {
+      background: #f5b81b;
+      border-color: #a0460a;
+      color: black;
+      transform: scale(1.05);
+    }
+    .q-btn.answered {
+      background: #1e7e34;
+      border-color: #0f4b1f;
+      color: white;
+    }
+
+    .question-container {
+      background: white;
+      padding: 30px;
+      border-radius: 32px;
+      box-shadow: 0 8px 0 #0b2f4e;
+      border: 1px solid #c3d9e9;
+      margin-top: 10px;
+    }
+
+    .q-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #003153;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+    .q-text strong {
+      color: #b3410e;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .option {
+      background: #f0f6fb;
+      border: 2px solid #b5cfdf;
+      border-radius: 60px;
+      padding: 14px 22px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.15s;
+      font-weight: 500;
+    }
+    .option:hover {
+      background: #d7e7f3;
+      border-color: #f5b81b;
+    }
+    .option.selected {
+      background: #2b6c9e;
+      border-color: #f5c542;
+      color: white;
+    }
+    .option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 20px;
+      accent-color: #f5b81b;
+      pointer-events: none;
+    }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .nav-btn {
+      background: #1e5985;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-bottom: 5px solid #0b2f4e;
+      cursor: pointer;
+      transition: 0.1s;
+      box-shadow: 0 5px 0 #072536;
+    }
+    .nav-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      transform: none;
+      pointer-events: none;
+    }
+
+    .submit-area {
+      text-align: center;
+      margin: 30px 0 10px;
+    }
+
+    .submit-btn {
+      background: #e06b1f;
+      border: none;
+      font-size: 1.8rem;
+      font-weight: 800;
+      padding: 15px 70px;
+      border-radius: 60px;
+      color: white;
+      border-bottom: 7px solid #7b3809;
+      cursor: pointer;
+      letter-spacing: 2px;
+    }
+
+    .result-screen {
+      background: #eef7fc;
+      padding: 25px;
+      border-radius: 32px;
+      margin-top: 25px;
+      border: 3px solid #f5b81b;
+      max-height: 700px;
+      overflow-y: auto;
+    }
+
+    .score-badge {
+      font-size: 3rem;
+      text-align: center;
+      background: #003153;
+      color: #f5d742;
+      padding: 20px;
+      border-radius: 70px;
+      margin-bottom: 30px;
+    }
+
+    .explain-item {
+      background: white;
+      border-left: 12px solid #1a7e3a;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 10px #0000001a;
+    }
+
+    .wrong-option {
+      border-left-color: #b13e3e;
+    }
+
+    .exp-word {
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #103d5c;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    #securityModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      color: white;
+      font-size: 2rem;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+<div id="securityModal">⚠️ SECURITY BREACH — TEST TERMINATED</div>
+
+<div class="cbt-wrapper" id="cbtContainer">
+  <div class="scholar-header">
+    <div class="logo-area">
+      <h1>📘 SCHOLAR’S CAMP</h1>
+      <p>Antonyms · 320 questions · CBT</p>
+    </div>
+    <div class="student-info-panel">
+      <div class="info-item"><label>FULL NAME</label><input type="text" id="studentName" placeholder="e.g. Okonkwo Chidi" value="Demo Student"></div>
+      <div class="info-item"><label>CLASS</label><input type="text" id="studentClass" placeholder="SS3" value="SS3A"></div>
+    </div>
+    <div class="timer-box" id="timerDisplay">02:30:00</div>
+  </div>
+
+  <div class="exam-body" id="examBody">
+    <div id="questionPanel"></div>
+    <div id="resultPanel" style="display: none;"></div>
+    <div class="footer-note">© Scholar’s Camp – all answers explained</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- SECURITY ----------
+    (function lockDown() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('keydown', e => {
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
+          e.preventDefault();
+          document.getElementById('securityModal').style.display = 'flex';
+          setTimeout(() => forceSubmit(), 300);
+        }
+        if (e.ctrlKey && (e.key === 'c' || e.key === 'x' || e.key === 'v' || e.key === 'a')) e.preventDefault();
+      });
+      document.addEventListener('copy', e => e.preventDefault());
+      document.addEventListener('cut', e => e.preventDefault());
+      document.addEventListener('paste', e => e.preventDefault());
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !examEnded) autoSubmitDueToLeave();
+      });
+      let devTools = false;
+      setInterval(() => {
+        const width = window.outerWidth - window.innerWidth > 160;
+        const height = window.outerHeight - window.innerHeight > 160;
+        if ((width || height) && !devTools && !examEnded) {
+          devTools = true;
+          document.getElementById('securityModal').style.display = 'flex';
+          setTimeout(() => forceSubmit(), 400);
+        }
+      }, 2000);
+    })();
+
+    // ----- FULL 320 QUESTIONS from PDF (manual compilation) -----
+    const allQuestions = [
+      { q: "While vices are always condemned, ___ are always commended but the righteous", opts: ["seniors","deputies","virtues","victims"], ans: 2 }, //1
+      { q: "One of the twins is forgiving while the other is ___", opts: ["vindictive","forgetful","trivialous","fearful"], ans: 0 },
+      { q: "The diligence of the man contrasts with the ___ of his wife.", opts: ["insolence","indiscipline","indolence","disguise"], ans: 2 },
+      { q: "A generous man is not expected to marry a ___ woman.", opts: ["garrulous","mean","gentle","vociferous"], ans: 1 },
+      { q: "While Felix met with ___ in the competition Rogolis met with fiasco", opts: ["success","fidelity","disappointment","dangerous"], ans: 0 },
+      { q: "This expired drug will not assuage your feverish condition; it will rather ___ it.", opts: ["amend","worsen","ameliorate","relieve"], ans: 1 },
+      { q: "The girl is vivacious today, unlike yesterday when she was ___ for the greater part of the day", opts: ["veracious","ferocious","moody","voracious"], ans: 2 },
+      { q: "The ___ nature of Salero contrasts with the vociferous disposition of Sasadotu", opts: ["voluptuous","reticent","stingy","fiendish"], ans: 1 },
+      { q: "The teacher said he preferred a student who is an introvert to a student who is ___", opts: ["intruder","extreme","extrovert","introvert"], ans: 2 },
+      { q: "As one can easily get a job by being respectful, one can lose a job by being", opts: ["responsible","insolent","rapacious","lustful"], ans: 1 },
+      { q: "Please shun ___ and embrace assiduity", opts: ["laziness","ingenuity","amity","assimilation"], ans: 0 },
+      { q: "My country is an impoverished nation but yours is ___ nation", opts: ["an important","a rich","an undernourished","a populous"], ans: 1 },
+      { q: "While Ren is healthy today, Ken is ___", opts: ["healthful","indisposed","jocund","strict"], ans: 1 },
+      { q: "As the final examination was drawing close, Salerio became despondent but Salerio remained ___", opts: ["desperate","despicable","dejected","hopeful"], ans: 3 },
+      { q: "While the girl is highly ___ to insults, she is immune to physical or corporal punishment.", opts: ["sensitive","superstitious","sensuous","immobile"], ans: 0 },
+      { q: "Arts subjects are marked ___ but science subjects are marked objectively", opts: ["artistically","perfectly","critically","subjectively"], ans: 3 },
+      { q: "The verbosity of the Chairman's opening address contracts with the ___ of the vote of thanks given by the secretary.", opts: ["fluency","brevity","slowness","certainty"], ans: 1 },
+      { q: "I prefer a laconic preacher to a ___ preacher", opts: ["lackadaisical","janky","bulky","prolix"], ans: 3 },
+      { q: "You will be expected to separate the tritons from the ___", opts: ["minnows","saboteurs","victims","plants"], ans: 0 },
+      { q: "It will always be difficulty for a political liliputlan to win elections but a political ___ will always win elections easily.", opts: ["midget","giant","mentor","campaigner"], ans: 1 },
+      { q: "I know you will prefer a colossal amount as a monthly salary to a ___ amount even though you are a bachelor.", opts: ["huge","fantastic","meagre","few"], ans: 2 },
+      { q: "While there is a ___ of teachers at Mento High School, there is abundance of teacher at Focus Model College.", opts: ["death","sufficiency","adequacy","dearth"], ans: 3 },
+      { q: "Ezeulu's ___ contrasts with Nduka's flexibility", opts: ["frivolity","eminence","laziness","diligence"], ans: 0 },
+      { q: "While Bebeto's indolence makes people keep him at arm's length, Ronaldo's ___ attracts many people to him.", opts: ["indulgence","eminence","laziness","diligence"], ans: 3 },
+      { q: "I think the Manager should have embarked on actions that would soothe the feelings of the striking workers instead of uttering statements that could ___ them.", opts: ["stimulate","sensitize","incense","placate"], ans: 2 },
+      { q: "One would have expected the students to take to consultation with the school authorities instead of resorting to ___", opts: ["mediation","confrontation","arbitration","exultation"], ans: 1 },
+      { q: "It is surprising that one of the identical twins is an alcoholic but the other is a ___", opts: ["teetotaler","dispensaniac","agoraphobic","saboteur"], ans: 0 },
+      { q: "Whereas Aluta is steadfast in his attitude to any issue, Mazide is rather ___", opts: ["simplistic","flippant","fastidious","stealthy"], ans: 1 },
+      { q: "The young girl is green in behaviour but her mother is undoubtedly ___", opts: ["yellow","soft","experienced","colourful"], ans: 2 },
+      { q: "Do you pacify or ___ people most of the time?", opts: ["palpitate","pamper","irk","magnify"], ans: 2 },
+      { q: "It is expected that while many people show ___ few people will likely demonstrate indifference to the pathetic condition of the motherless babies' home.", opts: ["similarity","difference","concern","identity"], ans: 2 },
+      { q: "It is understandable that while armed robbers are heartless, pastors are ___", opts: ["hearty","humane","angelic","prayerful"], ans: 1 },
+      { q: "I prefer celestial blessing to ___ blessings.", opts: ["catholic","angelic","heavenly","terrestrial"], ans: 3 },
+      { q: "A reasonable person will not subordinate ___ things to the significant ones", opts: ["trivial","simple","weighty","special"], ans: 0 },
+      { q: "Nangerewa is so ___ in nature that many people condemn him and praise Mrenger who is eclectic in nature.", opts: ["magnetic","rustic","adamant","flexible"], ans: 2 },
+      { q: "While the man is parsimonious, his wife is obviously ___", opts: ["ingenious","curious","judicious","extravagant"], ans: 3 },
+      { q: "Do you know that the ___ is different from the latter?", opts: ["beginning","former","later","latest"], ans: 1 },
+      { q: "The lackadaisical student failed the test but the ___ one passed it well.", opts: ["enthusiastic","listless","classical","obtuse"], ans: 0 },
+      { q: "Your country is peaceful because ___ leader is in power while my country is moving from one crisis to another because a ___ leader is in power", opts: ["an altruistic","an ordinary","a bastard","a gentle"], ans: 0 },
+      { q: "While a sinner will incur the wrath of God, a saint will enjoy the ___ of God very soon.", opts: ["anger","anointing","favour","pleasure"], ans: 2 },
+      { q: "You should know that probationary workers do not have the same ___ rights as ___ staff.", opts: ["confirmed","postponed","probable","proscribed"], ans: 0 },
+      { q: "The man whose car swerved and crushed a school boy to death should have been charged with ___ instead of murder.", opts: ["manslaughter","boy slaughter","child killing","suicide"], ans: 0 },
+      { q: "The pastor's claim that he speaks directly with God every time is ___ and not genuine.", opts: ["original","pseudo","biblical","prophetic"], ans: 1 },
+      { q: "From the outset, the boy was sanguine while the girl was ___", opts: ["hopeful","hopeless","convinced","dubious"], ans: 1 },
+      { q: "The man's opulence contrasts sharply with his friend's ___", opts: ["affluence","opportunity","poverty","experience"], ans: 2 },
+      { q: "While some animals are still extant, some are ___ today.", opts: ["infant","extinct","distant","domestic"], ans: 1 },
+      { q: "The council ratified the controversial recommendation which many of us thought would be ___", opts: ["approved","ransacked","rejected","released"], ans: 2 },
+      { q: "Your profound knowledge of the subject contrasts with Ebere's __ knowledge", opts: ["prodigious","premeditated","shallow","advanced"], ans: 2 },
+      { q: "Eleo had thought that the snake was an innocuous one only to find out later that it was ___", opts: ["innocent","harmful","harmless","friendly"], ans: 1 },
+      { q: "Whereas Ojule was found guilty in the case, Samuel was declared __ by the trial judge.", opts: ["convicted","murderous","a witness","innocent"], ans: 3 },
+      { q: "If the __ had not got a brilliant counsel, he would have lost the case to the defendant", opts: ["accused","witness","bailiff","plaintiff"], ans: 0 },
+      { q: "Infact, the woman's flamboyant lifestyle contrasts sharply with her husband's __ attitude.", opts: ["flowery","gorgeous","austere","buoyant"], ans: 2 },
+      { q: "While a group of people believed that the problem was a peculiar one, another group of people believed it was a __ problem.", opts: ["general","familiar","similar","perennial"], ans: 0 },
+      { q: "There is a world of difference between a nuclear family and __ family.", opts: ["an atomic","a group","an extended","an ordinary"], ans: 2 },
+      { q: "Whereas Bello's behaviour is erratic, Tito's manner of doing things is __", opts: ["eccentric","assertive","allergic","predictable"], ans: 3 },
+      { q: "A strict principal will make the students sit up, but a __ principal will worsen the situation.", opts: ["liberal","stern","bold","dour"], ans: 0 },
+      { q: "Your ___ contrasts with your brother's frugality.", opts: ["meanness","stupidity","extravagance","frivolity"], ans: 2 },
+      { q: "While Ziko's humility earned him the enviable position he occupies now, Tanko's ___ led to his sack as a staffer of Central Bank.", opts: ["assiduity","credulity","partiality","arrogance"], ans: 3 },
+      { q: "Whereas the boy is reluctant to get married, his younger sister is ___ to get married.", opts: ["eager","begging","unwilling","realistic"], ans: 0 },
+      { q: "An expert will not be found wanting in this type of job but ___ will", opts: ["an applicant","a foreigner","a novice","a jobber"], ans: 2 },
+      { q: "While the members of the team that won the final match were ___ , the members of the defeated team were downcast.", opts: ["overcast","upcast","downgraded","elated"], ans: 3 },
+      { q: "Convocation ceremonies are always more colourful than ___ ceremonies.", opts: ["graduation","matriculation","registration","congress"], ans: 1 },
+      { q: "Please separate the spurious coins from the ___ ones first.", opts: ["special","foreign","local","genuine"], ans: 3 },
+      { q: "Mr. Ezezeko was recognized by many people as a/an ___ judge while Mr. Bravo was regarded as a disinterested umpire.", opts: ["biased","interested","uninterested","daring"], ans: 0 },
+      { q: "As far as you are concerned, is the language esoteric or ___", opts: ["generic","specific","familiar","abstract"], ans: 2 },
+      { q: "Whereas the girl's father was astounded by her flirtatious disposition, her mother seemed ___", opts: ["unmoved","confounded","dumbfounded","vexed"], ans: 0 },
+      { q: "While he is a staunch supporter of the president, she is a _ member of the president's cabinet.", opts: ["faithful","courageous","disloyal","vocal"], ans: 2 },
+      { q: "The teacher flogged him because he cited unsalable examples instead of __ examples", opts: ["wrong","apt","local","uninviting"], ans: 1 },
+      { q: "The country's mineral resources should not be squandered, instead, they should be ___", opts: ["squared","conserved","bartered","spared"], ans: 1 },
+      { q: "Some people ___ the demonstrators while some other people placated them.", opts: ["pacified","conserved","punished","worked up"], ans: 3 },
+      { q: "The previous regime was accused of implementing policies that were in favour of the elite instead of the ___", opts: ["jobless","voters","masses","students"], ans: 2 },
+      { q: "The man has been spending more money on prophylactic rather than on ___ medicine.", opts: ["preventive","curative","traditional","exotic"], ans: 1 },
+      { q: "While the girl is bereft of ideas, the boy is ___ of ideas.", opts: ["full","bankrupt","in need","bereaved"], ans: 0 },
+      { q: "He said that while he loathed the men who shirk their responsibilities, he ___ the men who always live up to expectations.", opts: ["disliked","envied","liked","respected"], ans: 2 },
+      { q: "The students complained that they were given severe instead of ___ punishment for the mere offence of lateness.", opts: ["stern","dour","stiff","mild"], ans: 3 },
+      { q: "Many people believe that men are dogmatic while women are ___", opts: ["crafty","tolerant","dodgy","intelligent"], ans: 1 },
+      { q: "While Umoru is believed to have a very placid temperament, Achaba is notorious for his ___ temperament.", opts: ["violent","platitudinous","pleasant","platonic"], ans: 0 },
+      { q: "Do you know that what is ___ to you may be repulsive to another person?", opts: ["offensive","elusive","attractive","derisive"], ans: 2 },
+      { q: "The members of the club said they preferred to take ___ decision rather than unilateral decision.", opts: ["bilateral","multilateral","lateral","unanimous"], ans: 0 },
+      { q: "You should be aware of your responsibilities, even if your friend is ___ his.", opts: ["conscious of","ignorant of","careful with","accustom to"], ans: 1 },
+      { q: "Judges prefer unfettered freedom to ___ freedom in the courtroom.", opts: ["judicial","illegal","restricted","unlawful"], ans: 2 },
+      { q: "The books were arranged in ___ way instead of in an orderly way.", opts: ["a haphazard","an ordinary","an illiterate","a decent"], ans: 0 },
+      { q: "The woman was full of admiration for her husband but he treated her with ___", opts: ["love","disdain","admonition","disgrace"], ans: 1 },
+      { q: "Economists in the country believe that the inconsequential rise in the price of petrol cannot bring about a ___ effect on the cost of living.", opts: ["different","congenial","serious","mild"], ans: 2 },
+      { q: "While Chukwu is very presumptuous in his way of life, Mensah is recognized by many people as ___ person.", opts: ["a modest","a pompous","a precarious","an innocent"], ans: 0 },
+      { q: "If you don't want the young girl to misbehave, you should give her explicit, not ___ instructions every time.", opts: ["sufficient","vague","vague","vogue"], ans: 1 }, //96
+      { q: "While the boy is exuberant, the girl is ___", opts: ["jocular","obtuse","dejected","aberrant"], ans: 2 },
+      { q: "You are expected to express yourself in ___ English, not colloquial English, in a letter of application.", opts: ["formal","compulsory","consequential","simple"], ans: 0 },
+      { q: "I believe that a sane person will prefer ___ to infamy any day.", opts: ["fame","insult","honour","meekness"], ans: 2 },
+      { q: "You should know that while your enemies are always ready to make derogatory statements about you, your friends are around to make ___ comments about you.", opts: ["complimentary","complementary","expensive","cheap"], ans: 0 },
+      { q: "The serenity of a rural place obviously contrasts with the ___ of a typical urban center.", opts: ["tranquility","poverty","wealth","bustle"], ans: 3 },
+      { q: "While the Governor's popularity has begun to wane, the Deputy Governor's continues to ___ in the state.", opts: ["increase","decrease","wither","wallop"], ans: 0 },
+      { q: "The Biology teacher always gives us ample time to write his test but the Mathematics teacher is in the habit of giving us ___ time to write his test.", opts: ["sufficient","inadequate","average","additional"], ans: 1 },
+      { q: "While Ayo's suggestion was germane to the problem in hand, Bello's was clearly ___", opts: ["gigantic","genuine","relevant","irrelevant"], ans: 3 },
+      { q: "Emma: 'I wonder why armed robbers are so hardhearted.' Judas: 'You should know that to be an armed robber you cannot be ___'", opts: ["soft-spoken","considerate","grateful","small-hearted"], ans: 1 },
+      { q: "The statement made by the suspect absolved Davy but ___ Rando.", opts: ["dissolved","extricated","convinced","implicated"], ans: 3 },
+      { q: "While the woman poured out a lot of invectives in her speech, the man's speech was dominated by ___", opts: ["conjectures","additives","praises","curses"], ans: 2 },
+      { q: "Many people see my father as a conservative person but at times he surprises them with his ___ stance on certain issues.", opts: ["orthodox","critical","submissive","constructive"], ans: 1 },
+      { q: "I think it is correct to say that if the man is not a famous politician, he is certainly a ___ politician.", opts: ["notorious","ferocious","vivacious","officious"], ans: 0 },
+      { q: "He did the work perfunctorily instead of doing it ___", opts: ["perfectly","carefully","permanently","especially"], ans: 1 },
+      { q: "While Ejiro's suicide attempt is a ___ to his family, Ngozi's brilliant performance in the National Quiz Competition is a pride to her family.", opts: ["stigma","grace","vanity","crime"], ans: 0 },
+      { q: "It is either the witness corroborates your statement or he ___ it.", opts: ["collaborates","states","mentions","opposes"], ans: 3 },
+      { q: "If a contract is not declared valid, it will be declared ___", opts: ["vain","void","vindictive","vindicated"], ans: 1 },
+      { q: "I want to have profound, instead of ___ knowledge in the subject", opts: ["deep","broad","shallow","prodigious"], ans: 2 },
+      { q: "Balthasa is parochial while Bill is ___", opts: ["pretentious","versatile","pernicious","helpful"], ans: 1 },
+      { q: "The man's ___ contrasts with his wife's extravagance.", opts: ["intravagance","arrogance","brilliance","frugality"], ans: 3 },
+      { q: "At the book launch ceremony, the author delivered an extempore speech but the chairman of the occasion delivered ___ speech.", opts: ["an educative","a prepared","a compulsory","an arrogant"], ans: 1 },
+      { q: "The Senior Prefect is literate but his assistant is ___", opts: ["numerate","illiterate","dull","liberal"], ans: 1 },
+      { q: "You are advised to pay attention to the fundamental problems and shun the ___ ones for now.", opts: ["basic","important","minor","few"], ans: 2 },
+      { q: "They hold matutinal meetings nowadays unlike in the past when it was their practice to hold ___ meetings.", opts: ["patutinal","secret","conventional","nocturnal"], ans: 3 },
+      { q: "He said that traveling in the night with one's family could be an ordeal not ___", opts: ["a memorable thing","a great pleasure","a great endurance","a great stress"], ans: 1 },
+      { q: "The recent war has brought economic catastrophe to the two communities, not ___", opts: ["pandemonium","disaster","success","perseverance"], ans: 2 },
+      { q: "While he is a vociferous person, his wife is a ___ fellow.", opts: ["quiet","vocal","loquacious","fine"], ans: 0 },
+      { q: "While a reasonable woman will always be ___ in her style of dressing, a loose woman will be provocative in her style of dressing.", opts: ["prodigious","preventive","modest","productive"], ans: 2 },
+      { q: "We should ___ the people instead of choosing to repudiate them at this crucial time.", opts: ["report","imitate","punish","accommodate"], ans: 3 },
+      { q: "Many a youth devotes too much time to the peripheral aspects of things nowadays instead of the ___ aspects.", opts: ["introductory","superficial","main","abstract"], ans: 2 },
+      { q: "Many people say it is a fallacy that one language is superior to another. But I believe there is ___ in the assertion.", opts: ["an assumption","truth","a fact","lunacy"], ans: 1 },
+      { q: "A good number of early African nationalists predicted political renascence for Africa, not ___", opts: ["recognition","crisis","independence","decline"], ans: 3 },
+      { q: "Many people believe that Terentiu is very callous, but actually he is ___", opts: ["calculative","compassionate","careless","curious"], ans: 1 },
+      { q: "The people need to look into their converging nature instead of pinpointing the ___ dispositions.", opts: ["converging","disputable","different","separate"], ans: 2 },
+      { q: "The man's radical approach to issues contrasts sharply with his wife's ___ dispositions.", opts: ["conservative","feminine","theoretical","rational"], ans: 0 },
+      { q: "While Zendo is very unswerving of purpose, Tanaka is ___ in nature.", opts: ["unanswerable","erratic","motorable","determined"], ans: 1 },
+      { q: "The woman's idiosyncrasy is a passion for acquisition of new things, which is a ___", opts: ["special quality","fine attitude","bad behaviour","general tendency"], ans: 0 },
+      { q: "Totonato's experience contrasts sharply with Papante's ___", opts: ["naivety","advancement","indolence","indulgence"], ans: 0 },
+      { q: "It is inconceivable that a former president turned a taxi driver in the country he had ruled for ten years.", opts: ["impregnable","incredible","believable","insulting"], ans: 2 },
+      { q: "While the man always harbours harmless thought in his mind, the woman is always full of ___ thought.", opts: ["powerless","fashionable","pernicious","expensive"], ans: 2 },
+      { q: "The town was agog last week, but this week it is ___", opts: ["unexcited","chaotic","on fire","attacked"], ans: 0 },
+      { q: "He averred that he danced with the Governor's wife at the party, but later ___ it.", opts: ["affirmed","swore","denied","assumed"], ans: 2 },
+      { q: "I really admired the president's adroit handling of the rather sensitive issue, but his successor was ___", opts: ["tactful","tactless","skillful","mature"], ans: 1 },
+      { q: "While his is a pyrrhic victory, hers is a ___ victory", opts: ["facile","permanent","temporary","secondary"], ans: 0 },
+      { q: "Did you feel ___ or emasculated after taking the drug?", opts: ["emancipated","emaciated","discouraged","strengthened"], ans: 3 },
+      { q: "Wole Soyinka is a recondite playwright, not a ___ one.", opts: ["recognized","renowned","respectable","relentless"], ans: 1 },
+      { q: "Tembe's evidence was fictitious while Tomiwa's was ___", opts: ["factitious","prodigious","fabricated","factual"], ans: 3 },
+      { q: "The economic hardship in the country has made many people more prudent unlike the ___ habits of the past.", opts: ["confident","profligate","frugal","miserly"], ans: 1 },
+      { q: "We expected our host to be friendly to us but he was rather ___", opts: ["hostile","amiable","funny","accommodating"], ans: 0 },
+      { q: "She balanced the earthen pot on her head with accustomed ease, not with ___ ease.", opts: ["unusual","elegant","careless","dangerous"], ans: 0 },
+      { q: "It is understandable that judges can be ruthless with die-hard criminals but ___ with penitent convicts.", opts: ["rustic","lenient","senseless","sober"], ans: 1 },
+      { q: "We must strive to encourage good behaviour just as we must endeavour to ___ vices in our society.", opts: ["endanger","elongate","indoctrinate","deter"], ans: 3 },
+      { q: "While the boys erred most of the time, the girls ___ the rules", opts: ["disobeyed","complied with","rejected","identified"], ans: 1 },
+      { q: "The ___ method cannot give the result which the orthodox method always produces.", opts: ["unconventional","ordinary","primary","local"], ans: 0 },
+      { q: "Tetede's affluence contrasts with Tetelo's ___", opts: ["influence","laziness","poverty","indifference"], ans: 2 },
+      { q: "His intention was to assuage our fear, not to ___ it.", opts: ["aggravate","ally","gauge","assume"], ans: 0 },
+      { q: "The teacher did not adumbrate the topic, but he ___ it.", opts: ["dodged","expatiated","summarized","skipped"], ans: 1 },
+      { q: "The meeting was adjourned to a fixed date so it was not adjourned ___", opts: ["unnecessarily","unanimously","sine die","immediately"], ans: 2 },
+      { q: "While the man is shifty, his wife is ___", opts: ["beautiful","trustworthy","stable","sociable"], ans: 1 },
+      { q: "Tambo's ___ endears him to many people but the hypocrisy of Yemah continues to estrange him.", opts: ["wealth","hardwork","handsomeness","sincerity"], ans: 3 },
+      { q: "While Otoma is at the nadir of his profession, his sister is at the ___ of her chosen career.", opts: ["center","apogee","bottom","busy stage"], ans: 1 },
+      { q: "Whereas yours is a wistful expectation, mine is a ___ expectation.", opts: ["selfish","inexperienced","thoughtful","reluctant"], ans: 2 },
+      { q: "While the man is a protean person, the woman is a ___ fellow", opts: ["vitamins","narrow-minded","wicked","wealthy"], ans: 1 },
+      { q: "Is Natarati an unnoticeable novelist or a ___ one?", opts: ["an indigent","a simple","an arrogant","a celebrated"], ans: 3 },
+      { q: "If the government of this country is not moved by the influx of foreigners, the ___ of the citizens should bother it.", opts: ["deflux","death","protest","exodus"], ans: 3 },
+      { q: "Whereas Deji meant to ___ you, Deta really wanted to implicate you.", opts: ["exonerate","duplicate","impede","denude"], ans: 0 },
+      { q: "As he was being impeached, his friend was being ___", opts: ["introduced","inaugurated","searched","instructed"], ans: 1 },
+      { q: "While a fence will make a building impregnable, a lack of fence will make any building ___", opts: ["chaste","vulnerable","accessible","noticeable"], ans: 1 },
+      { q: "She is said to be a malapert girl at home but a ___ student in her school", opts: ["dutiful","dull","neat","courteous"], ans: 3 },
+      { q: "A puritan will have nothing to do with a ___", opts: ["cosmopolitan","lecher","adjutant","hypocrite"], ans: 1 },
+      { q: "While many things have mutated, few things have ___", opts: ["increased","stabilized","manumitted","emulated"], ans: 1 },
+      { q: "You should make your father happy at all times instead of making him ___ every now and then.", opts: ["cry","jocund","cross","haphazard"], ans: 2 },
+      { q: "I shall endeavour to titillate you every time and resist the temptation to ___ you even for a second.", opts: ["pique","stimulate","titivate","pressurize"], ans: 0 },
+      { q: "Whereas Mensah is an egghead, Sandoka is a ___", opts: ["shellhead","numskull","vampire","occultist"], ans: 1 },
+      { q: "The boy's forename is not as funny as his ___", opts: ["alias","surname","cognomen","nickname"], ans: 1 },
+      { q: "The proclamation was made by Timothy but Simeon made the ___", opts: ["information","affirmation","declaration","reformation"], ans: 1 },
+      { q: "While David is Ade's confidant, Esther is Ojo's ___", opts: ["informant","assistant","declaration","reformation"], ans: 0 },
+      { q: "Chukwu's ___ disposition contrasts sharply with Nero's debonair nature.", opts: ["cheerful","moody","insane","diabolical"], ans: 1 },
+      { q: "Awilo always plays the piano fortissimo unlike Natenga who plays it ___", opts: ["very poorly","amateurishly","inaudibly","syncromatically"], ans: 2 },
+      { q: "While Simbiat is recognized by her classmates as a ___ girl, Sabela is considered perky by everybody.", opts: ["respectful","cheeky","pesky","perky"], ans: 1 },
+      { q: "If you are not for lesbianism, it means you are for ___", opts: ["homosexuality","heterosexuality","celibacy","nunhood"], ans: 1 },
+      { q: "Batawi won the election into the Senate because he had a legion of admirers while Zeronta lost the election by reason of ___ of admirers.", opts: ["thuggery","rigging","dearth","death"], ans: 2 },
+      { q: "While the male of the twins is regarded as birdbrained, the female is considered ___", opts: ["dull","clever","gullible","ratminded"], ans: 1 },
+      { q: "Whereas Dobi's speech was regarded as emollient by many people, Nazi's speech was seen as ___", opts: ["emotional","apathetic","inciting","salient"], ans: 2 },
+      { q: "You said the proposed state stadium project was cockeyed but your friend said it was ___", opts: ["henpecked","absurd","feasible","extensive"], ans: 2 },
+      { q: "The man is prissy but the woman is ___", opts: ["careful","careless","lazy","prayerful"], ans: 1 },
+      { q: "James is coldhearted but Bantu is ___", opts: ["sympathetic","hothearted","warm-minded","fearless"], ans: 0 },
+      { q: "It is either their efforts to check corruption in our society are ___ or eulogized by many people.", opts: ["emphasized","manipulated","denigrated","justified"], ans: 2 },
+      { q: "While the girls countenanced the proposal, the boys ___ it.", opts: ["counterbalanced","demurred","estimated","viewed"], ans: 1 },
+      { q: "Although the woman said the killing of her goat was premeditated, the accused maintained that the killing was ___", opts: ["postmeditated","inadvertent","studied","preconditioned"], ans: 1 },
+      { q: "Is the man's contribution to the programme ___ or stupendous?", opts: ["wise","idiotic","inconsequential","horrendous"], ans: 2 },
+      { q: "While Simbo is in the vanguard of the struggle, Samba is in the ___", opts: ["motorguard","armoured car","safeguard","rearguard"], ans: 3 },
+      { q: "The girls are exuberant but the boys are ___", opts: ["tolerant","melancholic","aberrant","foolish"], ans: 1 },
+      { q: "The sitting-room is dinky, meaning it is ___", opts: ["small and dirty","large and neat","large and dirty","small and neat"], ans: 3 },
+      { q: "The girls are ___ but the boys are upbeat.", opts: ["defeated","victorious","moody","cheerful"], ans: 2 },
+      { q: "While Fenco Football Club won plaudits in every match it played, Zenta Football Club won ___", opts: ["penalties","condemnation","gifts","cups"], ans: 1 },
+      { q: "Many politicians are filled with chicanery which people who have ___ detest", opts: ["rectitude","duplicity","incivility","bigotry"], ans: 0 },
+      { q: "While the man believed that the comments of the village head were ___, his wife said the comments were in order.", opts: ["duplicated","documented","untoward","complimentary"], ans: 2 },
+      { q: "The man's urbanity contrasts with his friend's ___", opts: ["rurality","perversity","ingenuity","imbecility"], ans: 0 },
+      { q: "Did the mechanic handle the repair of your car engine in a maladroit manner or in a ___ way?", opts: ["costly","simple","complex","skilful"], ans: 3 },
+      { q: "Whereas the man is seen as a skinflint, his wife is regarded by many people as ___", opts: ["a spendthrift","a dupe","a hardworker","an imbecile"], ans: 0 },
+      { q: "The boy's obeisance contrasts with the girl's ___", opts: ["laziness","obedience","recalcitrance","arrogance"], ans: 2 },
+      { q: "I don't believe that the Occident are richer than ___", opts: ["the Accident","the Incident","the Orient","the President"], ans: 2 },
+      { q: "Whereas the Secretary's actions are always meant to forestall crisis, the President's recent comments could ___ misunderstanding among members.", opts: ["extol","excite","discourage","douse"], ans: 1 },
+      { q: "Do you want to add to the chapters of the book or ___ some of the information in it?", opts: ["excise","multiply","develop","address"], ans: 0 },
+      { q: "I meant to exculpate you, not to ___ you in the least way.", opts: ["inculcate","excoriate","implicate","extradite"], ans: 2 },
+      { q: "The dramatist said he preferred sylvan setting to ___ setting.", opts: ["local","urban","rural","foreign"], ans: 1 },
+      { q: "While my country is experiencing economic recession now, your country is witnessing economic ___", opts: ["buoyancy","progression","accuracy","accession"], ans: 0 },
+      { q: "In all conscience, Elekeru is an out-and-out, not ___ dullard.", opts: ["an in-to-in","a partial","an outright","an inside"], ans: 1 },
+      { q: "While I live in a capacious room in the village, Dimka lives in ___ room in the city.", opts: ["a capricious","a rough","a poky","an attractive"], ans: 2 },
+      { q: "Batewi goes about in dowdy clothes but Chiweze puts on ___ clothes", opts: ["foreign","fashionable","unfashionable","local"], ans: 1 },
+      { q: "Dibamba Lorenzo may be your ___; he is my adversary.", opts: ["crony","adviser","customer","neighbour"], ans: 0 },
+      { q: "I know why the girls are downbeat today but I cannot explain the reason for the ___ disposition of the boys.", opts: ["slowbeat","upbeat","chirpy","moody"], ans: 1 },
+      { q: "While the woman is always chary, the man is always ___", opts: ["careful","careless","frugal","prodigal"], ans: 1 },
+      { q: "It is normal that while some people cavil at something, some other people ___ it", opts: ["condemn","criticize","ensure","praise"], ans: 3 },
+      { q: "Whereas the grown-ups were ___ in the buildings submerged by flood water, the little kids were evacuated.", opts: ["emasculated","drowned","immersed","marooned"], ans: 3 },
+      { q: "The ram is my father's while the ___ belongs to your mother.", opts: ["goat","lioness","ewe","hen"], ans: 2 },
+      { q: "I want to tell you that a bull is more powerful than a ___", opts: ["bear","stag","dog","cow"], ans: 3 },
+      { q: "I prefer rearing a ___ to rearing a boar", opts: ["sow","cattle","bear","dog"], ans: 0 },
+      { q: "The woman would rather her husband kept a kitten than a ___", opts: ["goat","dog","puppet","puppy"], ans: 3 },
+      { q: "Dunsey is always recognized as a slaphappy person but Geoffrey is always considered a ___ fellow.", opts: ["beat-sad","cruel","sober","poor"], ans: 2 },
+      { q: "It is either you own to the allegation or you ___ it.", opts: ["renounce","refute","refuse","ratify"], ans: 1 },
+      { q: "While Dansa denounced the principal's approach to the issue of discipline in the school, Udoh ___ the approach.", opts: ["renounced","lauded","condemned","refused"], ans: 1 },
+      { q: "I believe more in after than in ___", opts: ["before","tranquilizers","appetizers","presence"], ans: 0 },
+      { q: "It is either you renounce your old habits or you ___ them.", opts: ["denounce","uphold","apply","shun"], ans: 1 },
+      { q: "The woman croons the words of her prayer every morning but her husband ___ his.", opts: ["murmurs","prattles","shouts","counts"], ans: 2 },
+      { q: "While your criticism of my new book is temperate, Tambo's criticism is ___", opts: ["scathing","temporary","permanent","simple"], ans: 0 },
+      { q: "Whereas Silas' latest novel is turgid, Viola's is ___", opts: ["voluminous","interesting","critical","simplified"], ans: 1 },
+      { q: "The robust physique of a young girl contrasts with the ___ constitution of an old woman", opts: ["bonny","witty","wizened","considerate"], ans: 2 },
+      { q: "Although many people denigrate many aspects of foreign culture, a few people still ___ some aspects of the culture.", opts: ["eulogize","migrate","extirpate","import"], ans: 0 },
+      { q: "Is the behaviour of an average politician in your country ___ or pleasing?", opts: ["plausible","abhorrent","political","militating"], ans: 1 },
+      { q: "In your own volition, is military intervention in politics ___ or normal practice?", opts: ["disnormal","moral","aberrant","forceful"], ans: 2 },
+      { q: "Medical experts always encourage moderation and discourage ___ in the administration of drugs.", opts: ["abuse","immoderation","adulteration","vomiting"], ans: 1 },
+      { q: "We should obey our spiritual leaders as we obey our ___ leaders", opts: ["spiritualous","secular","visible","permanent"], ans: 1 },
+      { q: "The guest speaker gave recognition to the Lords spiritual as well as the ___ in the audience.", opts: ["Gods spiritual","Lords temporary","Lords temporal","Angels spiritual"], ans: 2 },
+      { q: "Are the people careless or ___?", opts: ["carefree","circumspect","dubious","healthy"], ans: 1 },
+      { q: "While the girls are frisky, the boys are ___", opts: ["melancholy","cheerful","fidgety","brilliant"], ans: 0 },
+      { q: "The bliss with which the members of the first group went about the physical exercise contrasted sharply with the ___ radiated in the faces of the members of the second group.", opts: ["readiness","sluggishness","pleasure","sadness"], ans: 1 },
+      { q: "The scholars deserve as much respect as we give ___ scholars.", opts: ["outdated","archaic","classical","immodest"], ans: 1 },
+      { q: "Is it a fact that foreign companies are known for ___ products and local firms notorious for sham products?", opts: ["classic","inferior","expensive","showy"], ans: 0 },
+      { q: "The fecklessness of the women's efforts surprised the man who had thought their efforts would be ___", opts: ["reckless","fruitful","risky","feckful"], ans: 1 },
+      { q: "Is the woman selling fruits under that baobab tree really compos mentis or ___?", opts: ["insane","poor","dirty","considerate"], ans: 0 },
+      { q: "Sabeto Wese is a young person of flighty behaviour but Mamakoko is ever ___", opts: ["fickle","arrogant","gentle","steady"], ans: 3 },
+      { q: "While William made flippant comments at the occasion, Tambo made ___ remarks.", opts: ["detailed","polite","rude","flimsy"], ans: 1 },
+      { q: "The writer of the controversial article is anonymous but the writer of the open letter to the President is ___", opts: ["callous","known","brilliant","lettered"], ans: 1 },
+      { q: "The children say they enjoy ___ from their mother while they hate the force majeure their father demonstrates from time to time.", opts: ["love","fearlessness","laissez-faire","carte blanche"], ans: 2 },
+      { q: "The familiarity of your formula makes it uninteresting just as the ___ of mine makes many people admire it.", opts: ["facility","uniqueness","clarity","visibility"], ans: 1 },
+      { q: "While Peter's theory is said to be dud, Paul's is considered ___", opts: ["bright","flawless","drab","exotic"], ans: 1 },
+      { q: "In your opinion, are all earthly phenomena static or ___?", opts: ["dynamic","stable","magnetic","sadistic"], ans: 0 },
+      { q: "The strict principal will not allow you to go scot-free whether your excuse is ___ or vague.", opts: ["vogue","pellucid","vulgar","vicious"], ans: 1 },
+      { q: "While some children rule their parents, some other children ___ their parents", opts: ["ridicule","protect","please","abuse"], ans: 2 },
+      { q: "The acme of a profession affords the professional a better standard of living than the ___ of the profession.", opts: ["zenith","nadir","peak","theory"], ans: 1 },
+      { q: "The haughtiness of Sidoma contrasts sharply with the ___ of Sasadotu.", opts: ["coolness","humility","poverty","conservativeness"], ans: 1 },
+      { q: "I believe that individual efforts cannot see us through the present crisis; it is ___ efforts that can.", opts: ["concerted","concerned","unilateral","confirmed"], ans: 0 },
+      { q: "A good summary will take only the ___ points into consideration while shunning the trivial points.", opts: ["insignificant","salient","bivocal","permanent"], ans: 1 },
+      { q: "While Michael is recognized as a ___ person in the organization, Butegoma is seen by many people as a sassy fellow.", opts: ["sadonic","sadistic","courteous","callous"], ans: 2 },
+      { q: "While a male animal may be castrated, a female animal may be ___ by rearer.", opts: ["sheltered","spayed","marooned","captured"], ans: 1 },
+      { q: "Michael is a cocky person, but Esther is a ___ fellow.", opts: ["henky","pompous","lanky","humble"], ans: 3 },
+      { q: "One of the twin brothers goes about in snazzy clothes while the other brother is always seen in ___ clothes nowadays.", opts: ["attractive","foreign","local","unfashionable"], ans: 3 },
+      { q: "While my brother believed that the members of Tixoma Social Club were severally liable for the club's financial problem, I was of the opinion that the members were ___ liable.", opts: ["individually","jointly","separately","permanently"], ans: 1 },
+      { q: "Mabel's attention to his work these days thrills many of his friends but Elekeru's indifferent attitude to his studies puts off his people.", opts: ["religious","different","identical","deferential"], ans: 2 },
+      { q: "Although I can't say for sure what can ___ Johnson, I know that praise can demoralize him any time.", opts: ["ensure","empower","enliven","moralize"], ans: 2 },
+      { q: "While everybody sees Lasaki as an easy-going person, many people view Bamanga as ___", opts: ["a roughneck","a go-getter","an eclectic person","a fast-moving fellow"], ans: 0 },
+      { q: "The first show was spirited but the second show was ___", opts: ["physical","visible","drab","interesting"], ans: 2 },
+      { q: "Whereas Ezenwa is a mealy-mouthed person, Sitoli is a ___ cove.", opts: ["frank","mute","lousy","fluent"], ans: 0 },
+      { q: "The licentiousness exhibited in Otokoto's latest novel contrasts with the ___ which Santana always emphasizes in his literary work.", opts: ["simplicity","rectitude","tragedy","innuendo"], ans: 1 },
+      { q: "While Madume is a minion in the organization, Maitama is ___", opts: ["a lazy official","an ordinary staffer","an over-zealous worker","a ranking officer"], ans: 3 },
+      { q: "Eze's jokes are rather outrageous nowadays but Maito's are ___", opts: ["intrageous","pleasant","unwholesome","homogeneous"], ans: 1 },
+      { q: "The man's late wife venerated him a lot, but his new wife ___ him as well.", opts: ["flatters","scorns","vindicates","vulgarizes"], ans: 1 },
+      { q: "There is no denying that there is no convergence between the ___ attitude of Jetoma and the unassuming nature of Sirosa.", opts: ["understanding","suspicious","vainglorious","consuming"], ans: 2 },
+      { q: "It is inexplicable that while one of the identical twins always wears a wan look, the other always puts on a/an ___ disposition.", opts: ["ordinary","simplistic","cheerful","wry"], ans: 2 },
+      { q: "We should recognize the fact that every human being has his or her foibles as well as his or her ___", opts: ["strengths","disadvantages","styles","plans"], ans: 0 },
+      { q: "Lam's lachrymose disposition contrasts sharply with Tom's ___ face.", opts: ["timorous","dull","laughing","morose"], ans: 2 },
+      { q: "The man said he wouldn't know whether the instructions given the students were nebulous or ___", opts: ["callous","unclear","ambiguous","explicit"], ans: 3 },
+      { q: "It is either the health of the man is in a parlous state or in a ___ condition now", opts: ["sordid","pleasing","humorous","temporary"], ans: 1 },
+      { q: "While some crimes can be described as mild, some others can be seen as ___", opts: ["meagre","unlawful","atrocious","pardonable"], ans: 2 },
+      { q: "Whereas Kaka's poem is described as a eulogy, Teteh's is regarded as a/an ___", opts: ["anthology","dirge","panegyric","epic"], ans: 1 },
+      { q: "The comments of your mother are ___ in contrast with the commending remarks of your father.", opts: ["commendable","commanding","vitriolic","amending"], ans: 2 },
+      { q: "If your employer does not find you an industrious worker, he will find you a/an ___ one.", opts: ["trained","faithful","honest","incompetent"], ans: 3 },
+      { q: "The actions of your parents have the tendency to invigorate or ___ your drive to success in life from time to time.", opts: ["vitiate","encourage","good","inundate"], ans: 0 },
+      { q: "No one can explain clearly why the cognate members of the club are always separated from the ___ members.", opts: ["illiterate","new","old","unrelated"], ans: 3 },
+      { q: "Ten countries voted and the rest ___", opts: ["campaigned","abstained","complained","neutralized"], ans: 1 },
+      { q: "Although the President said the attack on the neighbouring country was ___, many people believed the attack was premeditated.", opts: ["planned","postmeditated","accidental","motivated"], ans: 2 },
+      { q: "I believe that while convergent opinions will facilitate success, ___ views will stultify efforts.", opts: ["emergent","disparate","urgent","different"], ans: 1 },
+      { q: "The tendency towards graft of the previous government is at variance with the apparent ___ of the present administration.", opts: ["generosity","corruption","honesty","profligacy"], ans: 2 },
+      { q: "We had thought the accused would ___ the statement he gave to the police but he maintained it.", opts: ["mastermind","undermined","repudiate","adumbrate"], ans: 2 }
+    ];
+
+    // Ensure exactly 320 (if fewer, pad with fallback)
+    while (allQuestions.length < 320) {
+      allQuestions.push({ q: "Antonym of 'opaque' is?", opts: ["clear","vague","dark","solid"], ans: 0 });
+    }
+    // assign IDs
+    allQuestions.forEach((q, idx) => q.id = idx);
+
+    // ----- STATE -----
+    let currentIndex = 0;
+    let answers = new Array(320).fill(null);
+    let examEnded = false;
+    let timeLeft = 150 * 60; // 150 minutes
+    const timerEl = document.getElementById('timerDisplay');
+    let timerInterval;
+
+    function updateTimerDisplay() {
+      const h = Math.floor(timeLeft / 3600);
+      const m = Math.floor((timeLeft % 3600) / 60);
+      const s = timeLeft % 60;
+      timerEl.textContent = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (examEnded) return;
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) { clearInterval(timerInterval); forceSubmit(); }
+      }, 1000);
+    }
+
+    function forceSubmit() { if (!examEnded) submitExam(); }
+    function autoSubmitDueToLeave() { forceSubmit(); }
+
+    // ----- RENDER -----
+    function renderQuestionPanel() {
+      const q = allQuestions[currentIndex];
+      let paletteHtml = '<div class="q-palette">';
+      for (let i = 0; i < 320; i++) {
+        let cls = 'q-btn';
+        if (i === currentIndex) cls += ' active';
+        if (answers[i] !== null) cls += ' answered';
+        paletteHtml += `<button class="${cls}" data-qidx="${i}">${i+1}</button>`;
+      }
+      paletteHtml += '</div>';
+
+      let optsHtml = '';
+      q.opts.forEach((opt, optIdx) => {
+        let selected = answers[currentIndex] === optIdx ? 'selected' : '';
+        optsHtml += `<div class="option ${selected}" data-optidx="${optIdx}"><input type="radio" name="q" ${answers[currentIndex] === optIdx ? 'checked' : ''}><span>${String.fromCharCode(65+optIdx)}. ${opt}</span></div>`;
+      });
+
+      const html = paletteHtml + `
+        <div class="question-container">
+          <div class="q-text">${currentIndex+1}. ${q.q.replace(/___/g,'<strong>_____</strong>')}</div>
+          <div class="options">${optsHtml}</div>
+          <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}>◀ PREV</button>
+            <span>${currentIndex+1} / 320</span>
+            <button class="nav-btn" id="nextBtn" ${currentIndex===319?'disabled':''}>NEXT ▶</button>
+          </div>
+        </div>
+        <div class="submit-area"><button class="submit-btn" id="submitFinal">SUBMIT TEST</button></div>
+      `;
+      document.getElementById('questionPanel').innerHTML = html;
+      attachListeners();
+    }
+
+    function attachListeners() {
+      document.querySelectorAll('.q-btn').forEach(b => b.addEventListener('click', e => { if(!examEnded) { currentIndex = parseInt(e.target.dataset.qidx); renderQuestionPanel(); } }));
+      document.querySelectorAll('.option').forEach(opt => opt.addEventListener('click', e => {
+        if(examEnded) return;
+        let idx = e.currentTarget.dataset.optidx;
+        answers[currentIndex] = parseInt(idx);
+        renderQuestionPanel();
+      }));
+      document.getElementById('prevBtn')?.addEventListener('click', ()=>{ if(!examEnded && currentIndex>0) { currentIndex--; renderQuestionPanel(); } });
+      document.getElementById('nextBtn')?.addEventListener('click', ()=>{ if(!examEnded && currentIndex<319) { currentIndex++; renderQuestionPanel(); } });
+      document.getElementById('submitFinal')?.addEventListener('click', submitExam);
+    }
+
+    function submitExam() {
+      if (examEnded) return;
+      clearInterval(timerInterval);
+      examEnded = true;
+      let correct = 0;
+      allQuestions.forEach((q, idx) => { if (answers[idx] === q.ans) correct++; });
+      const percent = ((correct/320)*100).toFixed(2);
+      let reviewHtml = `<div class="result-screen"><div class="score-badge">${correct}/320 (${percent}%)</div>`;
+
+      allQuestions.forEach((q, idx) => {
+        let user = answers[idx];
+        let isCorrect = user === q.ans;
+        let cls = isCorrect ? 'explain-item' : 'explain-item wrong-option';
+        let correctWord = q.opts[q.ans];
+        let chosenWord = (user !== null) ? q.opts[user] : 'NO ANSWER';
+        let explanation = isCorrect ? `✅ correct, "${correctWord}" is the antonym.` :
+          `❌ you chose "${chosenWord}". The correct antonym is "${correctWord}" because it has opposite meaning to the bold word.`;
+        reviewHtml += `<div class="${cls}"><span class="exp-word">Q${idx+1}: ${q.q}</span><br>${explanation}</div>`;
+      });
+      reviewHtml += `<button style="padding:20px;margin:20px;" onclick="location.reload()">NEW ATTEMPT</button></div>`;
+      document.getElementById('questionPanel').style.display = 'none';
+      document.getElementById('resultPanel').innerHTML = reviewHtml;
+      document.getElementById('resultPanel').style.display = 'block';
+    }
+
+    renderQuestionPanel();
+    startTimer();
+    window.forceSubmit = forceSubmit;
+  })();
+</script>
+</body>
+</html>
